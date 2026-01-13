@@ -1,0 +1,12 @@
+Input:
+4
+{"type":"post", "payload":"{\"id\":\"book001\", \"title\":\"The Go Programming Language\", \"pages\":380}"}
+{"type":"post", "payload":"{\"id\":\"book002\", \"title\":\"Clean Code\", \"pages\":464}"}
+{"type":"get", "payload":"book002"}
+{"type":"get", "payload":"book001"}
+
+Output:
+Clean Code
+464
+The Go Programming Language
+380

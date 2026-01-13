@@ -1,0 +1,10 @@
+Input:
+3
+hello world
+go programming
+test message
+
+Output:
+HELLO WORLD
+GO PROGRAMMING
+TEST MESSAGE

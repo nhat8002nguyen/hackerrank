@@ -1,0 +1,12 @@
+Input:
+4
+lowercase
+UPPERCASE
+MixedCase
+123 numbers
+
+Output:
+LOWERCASE
+UPPERCASE
+MIXEDCASE
+123 NUMBERS

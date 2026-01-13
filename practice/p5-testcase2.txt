@@ -1,0 +1,10 @@
+Input:
+3
+{"type":"put", "payload":"{\"id\":\"p1\", \"name\":\"Phone\", \"price\":599.99}"}
+{"type":"post", "payload":"{\"id\":\"p1\", \"name\":\"Phone\", \"price\":599.99}"}
+{"type":"get", "payload":"p1"}
+
+Output:
+404 Not Found
+Phone
+599.99

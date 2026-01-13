@@ -1,0 +1,10 @@
+Input:
+3
+hello world
+programming
+test
+
+Output:
+hll wrld
+prgrmmng
+tst

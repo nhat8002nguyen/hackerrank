@@ -1,0 +1,12 @@
+Input:
+4
+{"type":"post", "payload":"{\"id\":\"id0000\", \"name\":\"Malawi\", \"area\":29500}"}
+{"type":"post", "payload":"{\"id\":\"id0001\", \"name\":\"Great Bear Lake\", \"area\":31000}"}
+{"type":"get", "payload":"id0001"}
+{"type":"get", "payload":"id0000"}
+
+Output:
+Great Bear Lake
+31000
+Malawi
+29500

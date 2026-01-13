@@ -1,0 +1,12 @@
+Input:
+4
+aeiou
+AEIOU
+Hello World
+No Vowels Here
+
+Output:
+
+
+Hll Wrld
+N Vwls Hr
