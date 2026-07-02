@@ -1,0 +1,18 @@
+Expected Output for p6-testcase1.txt:
+
+Input:
+3
+hello world
+programming
+test
+
+Expected Output:
+hll wrld
+prgrmmng
+tst
+
+Explanation:
+TCP server removes all vowels (a, e, i, o, u, A, E, I, O, U) from each message:
+- "hello world" → "hll wrld" (removed: e, o, o)
+- "programming" → "prgrmmng" (removed: o, a, i)
+- "test" → "tst" (removed: e)

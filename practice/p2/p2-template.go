@@ -26,15 +26,51 @@ import (
  */
 
 func postHandler(w http.ResponseWriter, req *http.Request) {
+	book := Book{}
+	err := json.NewDecoder(req.Body).Decode(&book)
+	if err != nil {
+		w.WriteHeader(http.StatusBadRequest)
+		return
+	}
+	_, exist := store[book.Id]
+	if exist {
+		w.WriteHeader(http.StatusBadRequest)
+		json.NewEncoder(w).Encode("Already exists!")
+		return
+	}
 
+	store[book.Id] = book
 }
 
 func deleteHandler(w http.ResponseWriter, req *http.Request) {
+	id := req.URL.Query().Get("id")
+	if id == "" {
+		w.WriteHeader(http.StatusBadRequest)
+		json.NewEncoder(w).Encode("Missing id query param")
+		return
+	}
 
+	delete(store, id)
+	w.WriteHeader(http.StatusNotFound)
 }
 
 func getHandler(w http.ResponseWriter, req *http.Request) {
+	id := req.URL.Query().Get("id")
+	if id == "" {
+		w.WriteHeader(http.StatusBadRequest)
+		json.NewEncoder(w).Encode("Missing id query param")
+		return
+	}
 
+	book, exists := store[id]
+	if !exists {
+		w.WriteHeader(http.StatusNotFound)
+		json.NewEncoder(w).Encode(fmt.Sprintf("Not found book with id: %s", id))
+		return
+	}
+
+	json.NewEncoder(w).Encode(&book)
+	w.WriteHeader(http.StatusAccepted)
 }
 
 func main() {
@@ -111,6 +147,7 @@ func main() {
 }
 
 const portSuffix = ":3334"
+
 var address = "http://127.0.0.1" + portSuffix
 
 type Book struct {

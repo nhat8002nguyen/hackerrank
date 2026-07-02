@@ -1,0 +1,22 @@
+Expected Output for p2-testcase2.txt:
+
+Input:
+5
+{"type":"post", "payload":"{\"id\":\"b1\", \"title\":\"1984\", \"pages\":328}"}
+{"type":"get", "payload":"b1"}
+{"type":"delete", "payload":"b1"}
+{"type":"get", "payload":"b1"}
+{"type":"delete", "payload":"b1"}
+
+Expected Output:
+1984
+328
+404 Not Found
+404 Not Found
+
+Explanation:
+- POST b1: Creates book with id "b1", title "1984", pages 328
+- GET b1: Retrieves b1, outputs title "1984" and pages 328
+- DELETE b1: Deletes book b1, returns 200 (not printed)
+- GET b1: Tries to retrieve deleted b1, returns 404 Not Found
+- DELETE b1: Tries to delete non-existent b1, returns 404 Not Found

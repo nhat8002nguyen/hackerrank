@@ -1,13 +1,6 @@
-Input:
 5
 {"type":"post", "payload":"{\"id\":\"b1\", \"title\":\"1984\", \"pages\":328}"}
 {"type":"get", "payload":"b1"}
 {"type":"delete", "payload":"b1"}
 {"type":"get", "payload":"b1"}
 {"type":"delete", "payload":"b1"}
-
-Output:
-1984
-328
-404 Not Found
-404 Not Found

@@ -1,0 +1,37 @@
+Expected Output for p4-testcase1.txt:
+
+Input:
+0
+8
+3
+2
+
+Parameters:
+- skipRequests = 0
+- printRequests = 8
+- windowSize = 3
+- maxRequests = 2
+
+Expected Output:
+1
+1
+0
+1
+1
+0
+1
+1
+
+Explanation:
+Sliding window limiter with windowSize=3, maxRequests=2:
+- Window tracks last 3 requests
+- At most 2 requests allowed in any window of 3
+
+Request 1: Window=[1], count=1 <= 2 → ALLOWED (1)
+Request 2: Window=[1,2], count=2 <= 2 → ALLOWED (1)
+Request 3: Window=[1,2,3], count=3 > 2 → RATE LIMITED (0)
+Request 4: Window=[2,3,4], count=2 <= 2 → ALLOWED (1)
+Request 5: Window=[3,4,5], count=2 <= 2 → ALLOWED (1)
+Request 6: Window=[4,5,6], count=3 > 2 → RATE LIMITED (0)
+Request 7: Window=[5,6,7], count=2 <= 2 → ALLOWED (1)
+Request 8: Window=[6,7,8], count=2 <= 2 → ALLOWED (1)

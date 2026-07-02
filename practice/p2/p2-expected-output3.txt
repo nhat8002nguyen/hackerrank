@@ -1,0 +1,17 @@
+Expected Output for p2-testcase3.txt:
+
+Input:
+3
+{"type":"post", "payload":"{\"id\":\"x\", \"title\":\"Test Book\", \"pages\":100}"}
+{"type":"get", "payload":"x"}
+{"type":"get", "payload":"nonexistent"}
+
+Expected Output:
+Test Book
+100
+404 Not Found
+
+Explanation:
+- POST x: Creates book with id "x", title "Test Book", pages 100
+- GET x: Retrieves x, outputs title "Test Book" and pages 100
+- GET nonexistent: Tries to retrieve non-existent book, returns 404 Not Found

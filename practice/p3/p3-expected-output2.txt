@@ -1,0 +1,17 @@
+Expected Output for p3-testcase2.txt:
+
+Input:
+4
+lowercase
+UPPERCASE
+MixedCase
+123 numbers
+
+Expected Output:
+LOWERCASE
+UPPERCASE
+MIXEDCASE
+123 NUMBERS
+
+Explanation:
+UDP server converts each message to uppercase. Numbers remain unchanged.

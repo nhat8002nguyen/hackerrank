@@ -1,0 +1,21 @@
+Expected Output for p6-testcase2.txt:
+
+Input:
+4
+aeiou
+AEIOU
+Hello World
+No Vowels Here
+
+Expected Output:
+
+
+Hll Wrld
+N Vwls Hr
+
+Explanation:
+TCP server removes all vowels (a, e, i, o, u, A, E, I, O, U) from each message:
+- "aeiou" → "" (all characters are vowels, removed completely)
+- "AEIOU" → "" (all characters are vowels, removed completely)
+- "Hello World" → "Hll Wrld" (removed: e, o, o)
+- "No Vowels Here" → "N Vwls Hr" (removed: o, o, e, e)

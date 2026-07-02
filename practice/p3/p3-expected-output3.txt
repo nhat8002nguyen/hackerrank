@@ -1,0 +1,13 @@
+Expected Output for p3-testcase3.txt:
+
+Input:
+2
+single
+multiple words here
+
+Expected Output:
+SINGLE
+MULTIPLE WORDS HERE
+
+Explanation:
+UDP server converts each message to uppercase.

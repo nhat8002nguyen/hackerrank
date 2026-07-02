@@ -1,12 +1,5 @@
-Input:
 4
 {"type":"post", "payload":"{\"id\":\"p1\", \"name\":\"Laptop\", \"price\":999.99}"}
 {"type":"get", "payload":"p1"}
 {"type":"put", "payload":"{\"id\":\"p1\", \"name\":\"Gaming Laptop\", \"price\":1299.99}"}
 {"type":"get", "payload":"p1"}
-
-Output:
-Laptop
-999.99
-Gaming Laptop
-1299.99

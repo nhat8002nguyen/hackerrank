@@ -1,8 +1,0 @@
-Input:
-2
-single
-multiple words here
-
-Output:
-SINGLE
-MULTIPLE WORDS HERE

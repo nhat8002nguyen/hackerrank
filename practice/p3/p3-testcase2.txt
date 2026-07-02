@@ -1,0 +1,5 @@
+4
+lowercase
+UPPERCASE
+MixedCase
+123 numbers

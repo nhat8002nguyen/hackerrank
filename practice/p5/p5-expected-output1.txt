@@ -1,0 +1,20 @@
+Expected Output for p5-testcase1.txt:
+
+Input:
+4
+{"type":"post", "payload":"{\"id\":\"p1\", \"name\":\"Laptop\", \"price\":999.99}"}
+{"type":"get", "payload":"p1"}
+{"type":"put", "payload":"{\"id\":\"p1\", \"name\":\"Gaming Laptop\", \"price\":1299.99}"}
+{"type":"get", "payload":"p1"}
+
+Expected Output:
+Laptop
+999.99
+Gaming Laptop
+1299.99
+
+Explanation:
+- POST p1: Creates product with id "p1", name "Laptop", price 999.99
+- GET p1: Retrieves p1, outputs name "Laptop" and price 999.99
+- PUT p1: Updates product p1 with name "Gaming Laptop", price 1299.99
+- GET p1: Retrieves updated p1, outputs name "Gaming Laptop" and price 1299.99

@@ -1,0 +1,90 @@
+Expected Outputs for All Test Cases (with ALWAYS REFILL behavior)
+
+================================================================================
+TEST CASE 2: p1-testcase2.txt
+================================================================================
+Input:
+2
+4
+5
+20
+3
+
+Parameters:
+- skipRequests = 2 (skip first 2, don't print them)
+- printRequests = 4 (print next 4)
+- tokensPerRequest = 5
+- initialTokens = 20
+- refillRate = 3
+
+Algorithm: Always add refillRate even for dropped requests
+
+Step-by-step (all 6 requests, but only print last 4):
+Request 1 (skip): bucket = 20 → 20 >= 5 → 20-5+3 = 18 (not printed)
+Request 2 (skip): bucket = 18 → 18 >= 5 → 18-5+3 = 16 (not printed)
+Request 3 (print): bucket = 16 → 16 >= 5 → 16-5+3 = 14 → output: 14
+Request 4 (print): bucket = 14 → 14 >= 5 → 14-5+3 = 12 → output: 12
+Request 5 (print): bucket = 12 → 12 >= 5 → 12-5+3 = 10 → output: 10
+Request 6 (print): bucket = 10 → 10 >= 5 → 10-5+3 = 8  → output: 8
+
+Expected Output:
+14
+12
+10
+8
+
+================================================================================
+TEST CASE 3: p1-testcase3.txt
+================================================================================
+Input:
+1
+3
+2
+5
+1
+
+Parameters:
+- skipRequests = 1 (skip first 1, don't print it)
+- printRequests = 3 (print next 3)
+- tokensPerRequest = 2
+- initialTokens = 5
+- refillRate = 1
+
+Algorithm: Always add refillRate even for dropped requests
+
+Step-by-step (all 4 requests, but only print last 3):
+Request 1 (skip): bucket = 5  → 5 >= 2  → 5-2+1 = 4  (not printed)
+Request 2 (print): bucket = 4 → 4 >= 2  → 4-2+1 = 3  → output: 3
+Request 3 (print): bucket = 3 → 3 >= 2  → 3-2+1 = 2  → output: 2
+Request 4 (print): bucket = 2 → 2 >= 2  → 2-2+1 = 1  → output: 1
+
+Expected Output:
+3
+2
+1
+
+================================================================================
+SUMMARY
+================================================================================
+Test Case 1 (0, 10, 3, 10, 2):
+9
+8
+7
+6
+5
+4
+3
+2
+4
+3
+
+Test Case 2 (2, 4, 5, 20, 3):
+14
+12
+10
+8
+
+Test Case 3 (1, 3, 2, 5, 1):
+3
+2
+1

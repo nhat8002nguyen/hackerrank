@@ -1,10 +1,4 @@
-Input:
 3
 {"type":"post", "payload":"{\"id\":\"x\", \"title\":\"Test Book\", \"pages\":100}"}
 {"type":"get", "payload":"x"}
 {"type":"get", "payload":"nonexistent"}
-
-Output:
-Test Book
-100
-404 Not Found

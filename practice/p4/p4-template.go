@@ -26,8 +26,46 @@ import (
  * - Process requests sequentially
  */
 
-func SlidingWindowLimiter(requestChan chan bool, resultChan chan int, windowSize int, maxRequests int) {
-
+func SlidingWindowLimiter(
+	requestChan chan bool,
+	resultChan chan int,
+	windowSize int,
+	maxRequests int,
+) {
+	allowedRequests := make(map[int]bool)
+	window := make([]int, 0, windowSize)
+	counter := 0
+	countAllowed := 0
+	for req := range requestChan {
+		if req {
+			time.Sleep(500 * time.Millisecond)
+			if len(window) < windowSize {
+				window = append(window, counter)
+				if len(window) <= maxRequests {
+					allowedRequests[counter] = true
+					countAllowed++
+					resultChan <- 1
+				} else {
+					allowedRequests[counter] = false
+					resultChan <- 0
+				}
+			} else {
+				if allowed, _ := allowedRequests[window[0]]; allowed {
+					countAllowed--
+				}
+				window = append(window[1:], counter)
+				if countAllowed < maxRequests {
+					allowedRequests[counter] = true			
+					countAllowed++
+					resultChan <- 1
+				} else {
+					allowedRequests[counter] = false
+					resultChan <- 0
+				}
+			}
+			counter++
+		}
+	}
 }
 
 func main() {

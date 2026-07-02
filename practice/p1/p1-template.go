@@ -28,8 +28,24 @@ import (
  * - Return the current token count after processing each request
  */
 
-func TokenBucketLimiter(requestChan chan bool, resultChan chan int, tokensPerRequest int, initialTokens int, refillRate int) {
-
+func TokenBucketLimiter(
+	requestChan chan bool,
+	resultChan chan int,
+	tokensPerRequest int,
+	initialTokens int,
+	refillRate int,
+) {
+	bucket := initialTokens
+	for req := range requestChan {
+		if req {
+			if bucket >= tokensPerRequest {
+				bucket -= tokensPerRequest
+			}
+			bucket += refillRate
+			time.Sleep(1 * time.Second)
+			resultChan <- bucket
+		}
+	}
 }
 
 func main() {
@@ -58,7 +74,7 @@ func main() {
 	resultChan := make(chan int)
 	requestChan := make(chan bool)
 	go TokenBucketLimiter(requestChan, resultChan, tokensPerRequest, initialTokens, refillRate)
-	
+
 	for i := 0; i < skipRequests+printRequests; i++ {
 		start := time.Now().UnixNano()
 		requestChan <- true

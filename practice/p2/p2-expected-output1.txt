@@ -1,0 +1,20 @@
+Expected Output for p2-testcase1.txt:
+
+Input:
+4
+{"type":"post", "payload":"{\"id\":\"book001\", \"title\":\"The Go Programming Language\", \"pages\":380}"}
+{"type":"post", "payload":"{\"id\":\"book002\", \"title\":\"Clean Code\", \"pages\":464}"}
+{"type":"get", "payload":"book002"}
+{"type":"get", "payload":"book001"}
+
+Expected Output:
+Clean Code
+464
+The Go Programming Language
+380
+
+Explanation:
+- POST book001: Creates book with id "book001", title "The Go Programming Language", pages 380
+- POST book002: Creates book with id "book002", title "Clean Code", pages 464
+- GET book002: Retrieves book002, outputs title "Clean Code" and pages 464
+- GET book001: Retrieves book001, outputs title "The Go Programming Language" and pages 380

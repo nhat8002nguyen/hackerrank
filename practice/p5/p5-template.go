@@ -22,16 +22,65 @@ import (
  * - Return appropriate HTTP status codes
  */
 
-func postHandler(w http.ResponseWriter, req *http.Request) {
+type ResponseData struct {
+	Data    any    `json:"data"`
+	Message string `json:"message"`
+}
 
+func postHandler(w http.ResponseWriter, req *http.Request) {
+	product := Product{}
+	err := json.NewDecoder(req.Body).Decode(&product)
+	if err != nil {
+		w.WriteHeader(http.StatusBadRequest)
+		return
+	}
+	if _, exists := store[product.Id]; exists {
+		w.WriteHeader(http.StatusBadRequest)
+		json.NewEncoder(w).Encode(&ResponseData{
+			Message: "Already exsits",
+		})
+		return
+	}
+
+	store[product.Id] = product
 }
 
 func putHandler(w http.ResponseWriter, req *http.Request) {
-
+	product := Product{}
+	err := json.NewDecoder(req.Body).Decode(&product)
+	if err != nil {
+		w.WriteHeader(http.StatusBadRequest)
+		return
+	}
+	if _, exists := store[product.Id]; !exists {
+		w.WriteHeader(http.StatusNotFound)
+		json.NewEncoder(w).Encode(&ResponseData{
+			Message: "Product id not found",
+		})
+	}
+	store[product.Id] = product
+	w.WriteHeader(http.StatusOK)
 }
 
 func getHandler(w http.ResponseWriter, req *http.Request) {
-
+	id := req.URL.Query().Get("id")
+	if id == "" {
+		w.WriteHeader(http.StatusBadRequest)
+		json.NewEncoder(w).Encode(&ResponseData{
+			Message: "missing id query pram",
+		})
+		return
+	}
+	product, exists := store[id]
+	if !exists {
+		w.WriteHeader(http.StatusNotFound)
+		json.NewEncoder(w).Encode(&ResponseData{
+			Message: "Not found product with this id",
+		})
+		return
+	}
+	json.NewEncoder(w).Encode(&product)
+	w.WriteHeader(http.StatusOK)
 }
 
 func main() {
@@ -109,6 +158,7 @@ func main() {
 }
 
 const portSuffix = ":3335"
+
 var address = "http://127.0.0.1" + portSuffix
 
 type Product struct {

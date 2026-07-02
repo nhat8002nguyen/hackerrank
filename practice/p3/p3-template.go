@@ -11,24 +11,53 @@ import (
 )
 
 /*
- * Complete the 'TCPServer' function below.
+ * Complete the 'UDPServer' function below.
  *
  * The function accepts chan bool ready as a parameter.
  *
- * Implement a TCP server that:
+ * Implement a UDP server that:
  * - Listens on the given address
  * - Receives messages from clients
- * - Transforms each message by removing all vowels (a, e, i, o, u, A, E, I, O, U)
+ * - Transforms each message by converting to uppercase
  * - Sends the transformed message back to the client
  * - Signals ready when server is listening
  */
 
-func TCPServer(ready chan bool) {
+func UDPServer(ready chan bool) {
+	udpAddr, err := net.ResolveUDPAddr("udp", address)
+	if err != nil {
+		panic("Failed to start UDP server.")
+	}
 
+	go func() {
+		conn, err := net.ListenUDP("udp", udpAddr)
+		if err != nil {
+			panic("Failed to connect to listen UDP clients")
+		}
+		defer conn.Close()
+		ready <- true
+		for {
+			message := make([]byte, maxBufferSize)
+			n, clientAddr, err := conn.ReadFromUDP(message)
+			if err != nil {
+				conn.Close()
+				fmt.Printf("error reading incomming message: ")
+				return
+			}
+			uppercase := strings.ToUpper(string(message[:n]))
+			fmt.Printf("uppercase is: %s\n", uppercase)
+			_, err = conn.WriteToUDP([]byte(uppercase), clientAddr)
+			if err != nil {
+				conn.Close()
+				fmt.Printf("error sending uppercase message %s", err)
+				return
+			}
+		}
+	}()
 }
 
 const maxBufferSize = 1024
-const address = "127.0.0.1:3335"
+const address = "127.0.0.1:3334"
 
 func main() {
 	stdout, err := os.Create(os.Getenv("OUTPUT_PATH"))
@@ -50,9 +79,9 @@ func main() {
 	}
 
 	ready := make(chan bool)
-	go TCPServer(ready)
+	go UDPServer(ready)
 	<-ready
-	transformed, err := tcpClient(messages)
+	transformed, err := udpClient(messages)
 	if err != nil {
 		panic(err)
 	}
@@ -77,8 +106,8 @@ func checkError(err error) {
 	}
 }
 
-func tcpClient(messages []string) ([]string, error) {
-	tcpAddr, err := net.ResolveTCPAddr("tcp", address)
+func udpClient(messages []string) ([]string, error) {
+	udpAddr, err := net.ResolveUDPAddr("udp", address)
 	if err != nil {
 		return []string{}, err
 	}
@@ -86,7 +115,7 @@ func tcpClient(messages []string) ([]string, error) {
 	transformed := []string{}
 
 	for _, msg := range messages {
-		conn, err := net.DialTCP("tcp", nil, tcpAddr)
+		conn, err := net.DialUDP("udp", nil, udpAddr)
 		if err != nil {
 			return []string{}, err
 		}

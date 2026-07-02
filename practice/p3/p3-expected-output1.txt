@@ -1,0 +1,15 @@
+Expected Output for p3-testcase1.txt:
+
+Input:
+3
+hello world
+go programming
+test message
+
+Expected Output:
+HELLO WORLD
+GO PROGRAMMING
+TEST MESSAGE
+
+Explanation:
+UDP server converts each message to uppercase.
